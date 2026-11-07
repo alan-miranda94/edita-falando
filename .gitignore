@@ -1,0 +1,23 @@
+# vídeos e projetos da aluna (ficam só no computador dela)
+meus-videos/*
+!meus-videos/.gitkeep
+projetos/
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+
+# ambientes e dependências
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+
+# segredos
+.env
+*.key
+
+# sistema
+.DS_Store
+Thumbs.db
