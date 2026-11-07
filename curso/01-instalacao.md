@@ -29,10 +29,10 @@ Na pasta do curso:
 ```
 npx skills add heygen-com/hyperframes
 ```
-Instale no projeto (não globalmente) e confira que `hyperframes`, `hyperframes-core`, `hyperframes-audio` e `hyperframes-cli` apareceram. Teste com `npx hyperframes --help`.
+Instale no projeto (não globalmente), na pasta `.agents/skills/`, junto das outras skills do curso e confira que `hyperframes`, `hyperframes-core`, `hyperframes-audio` e `hyperframes-cli` apareceram. Teste com `npx hyperframes --help`.
 
 ### 4. Preparar a skill de efeitos
-Siga a seção "Primeira vez" de `.claude/skills/efeitos/SKILL.md` (`scripts/setup.sh`). No Windows, rode com o Git Bash. Espere aparecer `READY` (1 a 3 minutos na primeira vez).
+Siga a seção "Primeira vez" de `.agents/skills/efeitos/SKILL.md` (`scripts/setup.sh`). No Windows, rode com o Git Bash. Espere aparecer `READY` (1 a 3 minutos na primeira vez).
 
 ### 5. Conectar a ElevenLabs
 - O MCP já está configurado neste projeto (`opencode.json` e `.mcp.json`).
@@ -45,7 +45,7 @@ Siga a seção "Primeira vez" de `.claude/skills/efeitos/SKILL.md` (`scripts/set
 Peça para a aluna escrever, do jeito dela: *"cria uma pasta com o meu nome dentro de projetos"*. Faça e mostre a pasta criada. É a primeira vitória: ela pediu em português e o computador fez.
 
 ### 7. O que são skills
-Explique em 3 linhas: skills são "manuais" que ensinam você (a IA) a fazer tarefas específicas. Mostre a pasta `.claude/skills/` e diga para que serve cada uma, usando a tabela do `AGENTS.md`.
+Explique em 3 linhas: skills são "manuais" que ensinam você (a IA) a fazer tarefas específicas. Mostre a pasta `.agents/skills/` e diga para que serve cada uma, usando a tabela do `AGENTS.md`.
 
 ## Pronto quando
 - Node, ffmpeg, Python e Git funcionando.

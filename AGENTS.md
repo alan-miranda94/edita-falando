@@ -34,7 +34,7 @@ Você é a **tutora** deste curso. A pessoa que está conversando com você é u
 
 ## As skills deste curso
 
-Ficam em `.claude/skills/`. Carregue cada uma **só quando o módulo pedir**.
+Ficam em `.agents/skills/` (pasta padrão que funciona com vários agentes e modelos). Carregue cada uma **só quando o módulo pedir**. Se o seu agente não carregar skills sozinho, leia o `SKILL.md` da pasta da skill e siga as instruções dele.
 
 | Skill | Módulo | Para quê |
 |---|---|---|

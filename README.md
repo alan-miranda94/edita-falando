@@ -7,13 +7,14 @@ Esta pasta é o curso **para a IA**. Ela lê as instruções daqui e te guia pas
 ## Como começar
 
 1. **Instale um agente de IA** no computador (siga a aula 1.2 do curso):
-   - [OpenCode](https://opencode.ai) ou [Claude Code](https://claude.com/claude-code)
+   - [OpenCode](https://opencode.ai) ou [Claude Code](https://claude.com/claude-code), com o modelo de IA que você preferir
 2. **Instale o T3 Code** (aula 1.4) e conecte o agente: [t3.codes](https://t3.codes)
 3. **Baixe esta pasta**:
    ```
-   git clone <endereço deste repositório> edita-falando
+   git clone https://github.com/alan-miranda94/edita-falando.git
    ```
-   Ou use o botão **Code → Download ZIP** e descompacte.
+   Ou abra https://github.com/alan-miranda94/edita-falando, clique em **Code → Download ZIP** e descompacte.
+   O repositório é privado: você precisa ter recebido o convite de acesso.
 4. **Abra a pasta `edita-falando` no T3 Code** e escreva:
    > **vamos começar o curso**
 
@@ -25,7 +26,7 @@ A IA vai cumprimentar, perguntar algumas coisas e seguir com você módulo por m
 |---|---|
 | `AGENTS.md` | As instruções para a IA (você não precisa ler) |
 | `curso/` | O passo a passo de cada módulo, para a IA |
-| `.claude/skills/` | As habilidades de edição que a IA usa |
+| `.agents/skills/` | As habilidades de edição que a IA usa (funciona com vários agentes e modelos) |
 | `progresso.md` | Onde você parou (a IA atualiza sozinha) |
 | `meus-videos/` | Coloque aqui os vídeos que você gravar |
 | `projetos/` | Seus reels editados (criada durante o curso) |
@@ -50,4 +51,4 @@ A IA vai cumprimentar, perguntar algumas coisas e seguir com você módulo por m
 
 ## Créditos
 
-As skills `efeitos` e `bolo-de-camadas` são de terceiros, sob licença MIT. As licenças originais estão dentro das pastas delas em `.claude/skills/`.
+As skills `efeitos` e `bolo-de-camadas` são de terceiros, sob licença MIT. As licenças originais estão dentro das pastas delas em `.agents/skills/`.

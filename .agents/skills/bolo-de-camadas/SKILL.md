@@ -24,7 +24,6 @@ Se a pessoa ainda não disse, pergunte qual estilo ela quer e mostre as opções
 | Professor de inglês | `nichos/ingles.md` | lousa de giz, correção em vermelho, marca-texto |
 | Chef | `nichos/chef.md` | cozinha alegre, cartão de receita, checklist de ingredientes |
 | Finanças | `nichos/financas.md` | painel de dados escuro, barras, curva de crescimento |
-| Miranda (IA e automação) | `nichos/miranda.md` | painel azul-marinho com grade, tela dividida, fluxos de processo, efeitos ElevenLabs, entrega 1,5× |
 | Outra profissão | `nichos/novo-nicho.md` | crie o estilo com a pessoa a partir do modelo |
 
 Leia **só** o arquivo do nicho escolhido. Para outra profissão, siga `nichos/novo-nicho.md`, monte o estilo junto com a pessoa e salve como `nichos/<profissao>.md` antes de editar.
