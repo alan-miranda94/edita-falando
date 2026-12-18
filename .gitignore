@@ -1,7 +1,15 @@
 # vídeos e projetos da aluna (ficam só no computador dela)
-meus-videos/*
-!meus-videos/.gitkeep
+brutos/*
+!brutos/.gitkeep
+sons/
+imagens/
 projetos/
+prontos/
+
+# ferramentas e skills instaladas no computador da aluna
+ferramentas/
+.agents/skills/real-sfx/
+.agents/skills/meu-estilo/
 *.mp4
 *.mov
 *.webm

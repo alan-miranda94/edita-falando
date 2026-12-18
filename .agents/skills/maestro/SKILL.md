@@ -1,6 +1,6 @@
 ---
 name: maestro
-description: Rege as skills de edição de reel falado num pedido só - junta bolo-de-camadas (legenda, rosto em card, gráficos, zoom), efeitos (45 efeitos que seguem o rosto), tela-dividida-recorte (pessoa recortada por cima do conteúdo) e o som da ElevenLabs (isolador de voz, efeitos sonoros, trilha) num reel vertical 1080×1920 em HyperFrames. Decide cena a cena qual técnica usar, monta o Roteiro de Cenas para a pessoa aprovar e entrega o vídeo pronto. Use quando pedirem "edição completa", "reel completo", "faz tudo", "maestro", "/maestro", ou quando o pedido misturar efeitos, camadas e tela dividida no mesmo vídeo.
+description: Rege as skills de edição de reel falado num pedido só - junta bolo-de-camadas (legenda, rosto em card, gráficos, zoom), efeitos (45 efeitos que seguem o rosto), tela-dividida-recorte (pessoa recortada por cima do conteúdo) e o som (grátis por padrão: Openverse, real-sfx e Earshot; ElevenLabs opcional) num reel vertical, a partir de takes brutos ou já cortados, 1080×1920 em HyperFrames. Decide cena a cena qual técnica usar, monta o Roteiro de Cenas para a pessoa aprovar e entrega o vídeo pronto. Use quando pedirem "edição completa", "reel completo", "faz tudo", "maestro", "/maestro", ou quando o pedido misturar efeitos, camadas e tela dividida no mesmo vídeo.
 ---
 
 # Maestro
@@ -12,7 +12,7 @@ O maestro não toca nenhum instrumento: ele diz quem entra e quando. Esta skill 
 | A base (5 camadas, legenda, gráficos, zoom) | `bolo-de-camadas` | O vídeo inteiro |
 | Efeitos que seguem o rosto | `efeitos` | **Só nas cenas de tela cheia** |
 | Pessoa recortada por cima do conteúdo | `tela-dividida-recorte` | Cenas de tela dividida com recorte |
-| Voz limpa, efeitos sonoros, trilha | MCP da ElevenLabs (ou `elevenlabs-sound-effects` / `elevenlabs-music-generation`) | Preparação e mixagem |
+| Efeitos sonoros | Openverse + `real-sfx` + MCP do Earshot (grátis); ElevenLabs opcional | Mixagem |
 | Montagem e render | `hyperframes`, `hyperframes-core`, `hyperframes-audio` | Montagem final |
 
 Carregue cada skill **só quando chegar a vez dela**, e siga as regras dela.
@@ -40,13 +40,21 @@ Ritmo: troque de formato a cada ~5 a 10 s. O gancho (quadro 1) é sempre **tela 
 ## Passo a passo
 
 ### 1. Receber e conferir
-- Vídeo vertical, já cortado pela pessoa. Se ainda vai mudar o corte, espere: o recorte e os efeitos dependem do take final.
+- Vídeo vertical. Pode vir já cortado ou **bruto**: vários takes numerados numa pasta (`brutos/<nome>/01.mp4, 02.mp4...`), com erros, frases repetidas e pausas. Se vier bruto, faça o passo 2a antes de tudo.
+- Se a pessoa tiver uma skill de estilo própria (ex.: `meu-estilo`), carregue-a e use as preferências dela no lugar das perguntas de estilo.
 - Pergunte o **nicho/estilo** (lista no `bolo-de-camadas`) e, se houver, 2 ou 3 referências. Se a pessoa não tiver preferência, use o estilo do nicho mais próximo.
 - Pergunte os números reais se a fala citar algum. Nunca invente.
 
+### 2a. Juntar e cortar os brutos (decupagem)
+1. Junte os takes na ordem dos números.
+2. Transcreva com tempo por palavra e marque: frases repetidas (fica a última tentativa, que costuma ser a boa), começos falsos, erros que a pessoa mesma corrigiu e pausas acima de ~0,4 s.
+3. Mostre a lista de cortes em linguagem simples ("tirei 3 frases repetidas e 6 pausas: de 58 s para 41 s") e espere o OK.
+4. Corte com ffmpeg, com microfade de ~20 ms em cada emenda, e salve como `take.mp4` no projeto. **Nunca altere os arquivos de `brutos/`.**
+5. Tudo o que vem depois (transcrição, efeitos, recorte) usa esse `take.mp4`. Mudou o corte, refaça a partir daqui.
+
 ### 2. Preparar o take
 1. Projeto HyperFrames vertical: `npx hyperframes init <nome> --resolution portrait`; o take vai para a pasta do projeto como `take.mp4`.
-2. **Áudio limpo (opcional, recomendado para gravação de celular):** isolador de voz da ElevenLabs pelo MCP (`voice-isolator`). Troque a faixa de voz pelo áudio limpo, mantendo a duração idêntica. Gasta créditos: avise a pessoa.
+2. **Áudio limpo (opcional, só se a pessoa usar a ElevenLabs):** isolador de voz pelo MCP (`voice-isolator`). Troque a faixa de voz pelo áudio limpo, mantendo a duração idêntica. Gasta créditos: avise a pessoa. Sem ElevenLabs, siga com o áudio original.
 3. **Transcrição com tempo por palavra** (a da skill `efeitos`: `scripts/words.py`, ou a do HyperFrames). Confira nomes próprios e números.
 
 ### 3. Roteiro de Cenas (aprovação obrigatória)
@@ -86,16 +94,20 @@ Siga `bolo-de-camadas` + `hyperframes-core`. Fontes de vídeo por formato:
 - A legenda é uma faixa só, contínua, e muda de posição conforme o formato (ver `bolo-de-camadas`).
 
 ### 7. Som
-- Efeitos sonoros pelo MCP da ElevenLabs (`sfx`) ou pela skill `elevenlabs-sound-effects`: um som por batida visual. Gere um kit uma vez (whoosh, pop, clique, riser, impacto, teclado) e reutilize, para economizar créditos.
-- Trilha só se a pessoa pedir: por descrição (`music`) ou a partir do vídeo (`video-to-music`).
+Padrão **grátis** (fluxo do guia "Efeitos sonoros com IA", cauhi.com): encontre, encaixe e crie só o que faltar.
+- **Encontrar:** gravações reais no Openverse, só com licença que permite uso comercial e modificação (`https://api.openverse.org/v1/audio/?q=<som>&source=freesound&license_type=commercial,modification`). Confira a licença na página original e registre em `sons/CREDITOS.md`. Um kit (whoosh, pop, clique, riser, impacto, teclado) em `sons/kit/`, reutilizado em todos os reels.
+- **Encaixar:** skill `real-sfx`, se instalada, com `--voice-safe`: um som por batida visual, voz preservada, MP4 novo e WAV separado. Mostre o plano (`--plan`) antes.
+- **Criar o que faltar:** MCP do Earshot (`earshot sfx render ...`), grátis, por código.
+- Sem `real-sfx`: coloque os sons do kit direto na composição, um por batida visual.
+- **ElevenLabs só se a pessoa pedir** (MCP: `sfx`, `music`, `video-to-music`; ou as skills `elevenlabs-*`). Avise os créditos.
+- Trilha só se a pessoa pedir.
 - Mixagem com `hyperframes-audio`: voz por volta de −20 LUFS, efeitos 3 a 6 LU abaixo, trilha ~15 LU abaixo.
-- Sem conta da ElevenLabs: use bibliotecas livres (Mixkit, Freesound CC0).
 
 ### 8. Conferir e entregar
 1. Stills do gancho e de cada troca de formato: nada cobrindo o rosto; nada importante abaixo de y=1520 nem nos ~130 px da direita (interface do Instagram).
 2. Confira que o efeito não "pula" na troca entre `take-fx.mp4` e `take.mp4`.
 3. Voz presente do início ao fim.
-4. Só depois do OK, render final. Diga onde está o arquivo e lembre de assistir no celular antes de postar.
+4. Mostre a prévia do HyperFrames (`npx hyperframes preview --background`) para a pessoa assistir e pedir ajustes ali. Só depois do OK, render final. Diga onde está o arquivo e lembre de assistir no celular antes de postar.
 
 ## Ajustes depois
 A pessoa pede em palavras ("tira esse efeito", "essa parte em tela dividida", "som mais baixo"). Mude só o necessário:
@@ -105,5 +117,5 @@ A pessoa pede em palavras ("tira esse efeito", "essa parte em tela dividida", "s
 
 ## Honestidade
 - Nunca invente números, depoimentos, clientes ou telas de app; se for ilustração, escreva "ilustrativo" na tela.
-- Plano grátis da ElevenLabs não permite uso comercial: avise se o reel for para um negócio.
+- Sons: só com licença de uso comercial, com os créditos guardados. Plano grátis da ElevenLabs não permite uso comercial: avise se o reel for para um negócio.
 - São versões iniciais: a pessoa aprova antes de postar.

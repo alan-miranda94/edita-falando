@@ -3,6 +3,13 @@
     "elevenlabs": {
       "type": "http",
       "url": "https://api.elevenlabs.io/v1/mcp"
+    },
+    "earshot": {
+      "type": "stdio",
+      "command": "earshot",
+      "args": [
+        "mcp"
+      ]
     }
   }
 }
