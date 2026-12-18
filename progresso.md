@@ -5,21 +5,22 @@
 **Nome:**
 **Sistema:** (Windows / Mac)
 **Agente:** (OpenCode / Claude Code)
-**Estilo escolhido:**
-**Plano da ElevenLabs:** (grátis / Starter)
+**Para que quer os vídeos:**
+**Estilo (skill `meu-estilo`):**
+**ElevenLabs (opcional):** (não usa / grátis / Starter)
 
 | Módulo | Status | Observações |
 |---|---|---|
 | 0 · Boas-vindas | ⬜ | |
-| 1 · Instalação | ⬜ | |
-| 2 · O take | ⬜ | |
-| 3 · Efeitos | ⬜ | |
-| 4 · Som | ⬜ | |
-| 5 · Bolo de camadas | ⬜ | |
-| 6 · Pedido de diretora | ⬜ | |
-| 7 · Maestro | ⬜ | |
+| 1 · Preparar o computador | ⬜ | |
+| 2 · Gravar e entregar | ⬜ | |
+| 3 · O primeiro pedido | ⬜ | |
+| 4 · Som de graça | ⬜ | |
+| 5 · Seu estilo vira skill | ⬜ | |
 
 Legenda: ⬜ não começou · 🟨 em andamento · ✅ concluído
+
+## Bônus feitos
 
 ## Último passo feito
 
